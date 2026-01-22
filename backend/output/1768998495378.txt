@@ -1,0 +1,70 @@
+Hi, everyone. My name is Rishika. In this video, I will be demonstrating my AI-powered RF
+management system. A full-stack web application that automates the complete request for
+proposal lifecycle using AI. I will walk you through how we create RFPs from natural
+language, manage vendors, send RFPs via mail, automatically parse vendor responses, compare
+proposals using AI scoring, and finally, I will do a short code walkthrough, explaining
+the architecture, AI integration and key technical decisions. So let's start with creating an
+RFP from natural language. Let's click on just create RFP button from nivba.
+Now, instead of manually filing long forms, this system allows procurement managers
+to describe their requirements in plain English. Suppose I type here, I need 50 laptops
+with 16 GB RAM and 512 GB SSD. Now, my total budget is 75,000 dollars. Let's see
+what it is. And 1 year for entry. Now, when I click in the generate with AI, the
+RFP will be generated with AI. This request is sent to a locally hosted LLM using OLAMA.
+Behind the scenes, the AI converts to use the unstructured text into a clean structured
+JSON format, extracting budget, delivery timeline, items, warranty and payment terms. This
+structure, RFP is validated using COD schemes to ensure correctness before being saved
+to MongoDB. Now, let's go to the dashboard and see the existing RFPs. So here, as you
+can see, I got this laptop supply request, which I have entered. Okay, so here we can see
+the whole details like budget, delivery, expected, the items which I have demanded and the proposals
+received. Now, I have to send this proposal to vendors. So let's understand vendor first.
+Let's go to the vendor module. So this module supports full credit operations, add update,
+deactivate, vendors and evaluate unique email addresses. So from here, you can add it or
+you can add new vendor as well by filling these details. Okay, now I will associate vendors
+with the RFP and send it via mail. So let's go to the existing RFP which is here. I just
+have to send the proposal to this XYZA vendor. I just have to click on send button and
+it will directly send the mail from my email ID to their email ID. Okay, when I click
+send RFP, the system uses NodeMiller with Gmail SMPP to send professionally permitted RFP
+emails to all selected vendors. Each email includes a unique reference ID. Let me show
+you. So each email includes a unique reference ID, right? It will help any person to
+help track and pass responses. As you can see, this is the format, how we are getting
+the request from the procurement team. Okay, now once a vendor replies to the RFP request
+mail, their response is captured and stored as a proposal. Okay, here as you can see, we
+have proposals received. If I directly reply to that mail, then I just have to send emails
+and I will get responses here. Let me show you one example. So here I have received
+these past emails from vendor side. Okay. The AI proposal for parsing service, then
+extracts key information like pricing, delivery, timeline, warranty and payment terms from
+the email body. This is done using another AI prompt that strictly enforces JSON output
+followed by the repair logic and schema validation to handle LLM inconsistencies. We store both
+raw email and the AI past structured for the transparency and traceability. Now we have
+one option as comparing proposals with AI recommendation. Now comes one of the most powerful
+features intelligent proposal comparison. The system scores each proposal across
+multiple criteria, price up to 40 points, delivery up to 30 points, completeness and clarity
+up to 30 points based on the scoring and contextual analysis. The AI generates a
+linked recommendation, explain why one vendor is preferred and also highlights pros and
+cons and alternatives. This removes bias and drastically reduces manually in evaluation
+time for procurement teams. So this is how it works. Let me quickly show you the
+code architecture. So the backend code follows a clean MVC plus service architecture.
+Let me show you.
+In my backend architecture, we have controllers to handle HTTP requests, services,
+contain business logics, models, define MongoDB schemas, utils, handle AI JSON, repair
+and validation. In the utils, we have AI JSON repair and validation files.
+In the services, we have business logic. This service sends prompts to Olamma,
+retrieves, retrieves on failure, strips markdown, repairs JSON and validates the output
+using ZOD. Okay. We have another service file as email service JS. Here email
+is handled by an old mailer with Gmail, SMTP, supporting Edge, RFP delivery. Here we
+apply weighted scoring, logic and pass proposal summaries to the AI for final
+recommendations. So my overall approach was to automate the most time consuming parts
+of procurement while keeping the system reliable and explainable.
+So if you ask why Olamma, I chose Olamma because it's completely free, runs locally
+and has no rate limits, keeps sensitive procurement data private.
+But it has cons that the time response time is very slow, but it's okay.
+And if we talk about the trade-off, so the trade-off is slightly lower, accuracy
+compared to GPT-4, but for structured extraction, it performs very well by MongoDB.
+So MongoDB's flexible schema works perfectly for evolving RFP and
+in the front-end site, I have used prime react because it provides enterprise
+grade UI components like data tables and forms which are ideal for dashboards and
+comparisons. To conclude, this project demonstrate the full stack engineering, AI
+integration, clean architecture and real world problem solving. It meets all the
+assignment requirements and is designed to be easily extendable with the
+authentication, file parsing and real-time updates in future.
+So thank you for watching.

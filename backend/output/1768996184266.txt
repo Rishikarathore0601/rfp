@@ -1,0 +1,26 @@
+And it's important.
+Since 1998, when Google went online, people seemed to have found our results pretty helpful.
+But the web is always changing, and people are always searching for new things.
+In fact, one in every seven searches is for something that's never been typed into
+the search box before, by anyone, ever.
+So we're always working on updates to search, thousands every year.
+Which brings up a big question.
+How do we decide whether a change is making search more helpful?
+Well, one of the ways we evaluate potential updates to search is by asking people like you.
+Every day, thousands of search quality raiders look at samples of search results side by side.
+Then give feedback about the relevance and reliability of the information.
+To make sure those evaluations are consistent, the raiders follow a list of search quality
+evaluator guidelines.
+Think of them as our publicly available guide to what makes a good result good.
+Oh, and one last thing to remember.
+We use responses from raiders to evaluate changes, but they don't directly impact how search results are ranked.
+So there you have it.
+Every time you click search, our algorithms are analyzing the meaning of the words in your search.
+Matching them to the content on the web, understanding what content is most likely to be helpful and reliable,
+and then automatically putting it all together in a neatly organized page designed to get you the info you need.
+All in? Oh, 0.81 seconds?
+Wow. Anyone else ready for dinner?
+Interested in learning more?
+We've got a whole website dedicated to how search works.
+Just click right here.
+Want to read the search quality raider guidelines?
