@@ -58,7 +58,7 @@ export default function UploadRecorder() {
     try {
       // Step 1: Upload file and get job ID
       const uploadRes = await axios.post(
-        'http://localhost:5000/api/meeting/upload',
+        'https://rfp-jh7p.onrender.com/api/meeting/upload',
         formData,
         { 
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -86,7 +86,7 @@ export default function UploadRecorder() {
 
         try {
           const statusRes = await axios.get(
-            `http://localhost:5000/api/meeting/status/${jobId}`,
+            `https://rfp-jh7p.onrender.com/api/meeting/status/${jobId}`,
             { timeout: 5000 } // 5s timeout for status check
           );
 
@@ -147,7 +147,7 @@ export default function UploadRecorder() {
     setSummaryLoading(true);
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/meeting/summarize',
+        'https://rfp-jh7p.onrender.com/api/meeting/summarize',
         { transcript },
         { headers: { 'Content-Type': 'application/json' } }
       );
