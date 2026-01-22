@@ -1,19 +1,25 @@
 const fs = require('fs');
 const { exec } = require('child_process');
 const path = require('path');
+const os = require('os');
 
 exports.runWhisper = (audioPath) => {
   return new Promise((resolve, reject) => {
     const outputDir = path.join(__dirname, '../output');
     const startTime = Date.now();
 
-    // Add ffmpeg to PATH
-    process.env.PATH += ';' + process.env.USERPROFILE + '\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.0.1-full_build\\bin';
+    // Detect OS and set Python command accordingly
+    const isWindows = os.platform() === 'win32';
+    let pythonCmd = 'python3'; // Default for Linux/Render
+    
+    if (isWindows) {
+      pythonCmd = `"C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"`;
+      // Add ffmpeg to PATH on Windows
+      process.env.PATH += ';' + process.env.USERPROFILE + '\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.0.1-full_build\\bin';
+    }
 
-    // ⚡ Use 'tiny' model for SPEED (trades accuracy for speed)
-    // Or use 'base' for balanced performance
-    // Change to 'tiny' if you want MAXIMUM speed
-    const command = `"C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m whisper "${audioPath}" --model base --output_format txt --output_dir "${outputDir}" --device cpu --verbose false`;
+    // ⚡ Use 'base' model for balanced performance
+    const command = `${pythonCmd} -m whisper "${audioPath}" --model base --output_format txt --output_dir "${outputDir}" --device cpu --verbose false`;
 
     console.log('🎙️ Starting Whisper transcription...');
 
